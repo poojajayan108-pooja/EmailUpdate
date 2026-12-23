@@ -66,15 +66,15 @@ export default function Appointment() {
     // E-mail service not set up yet: open the visitor's own mail app instead.
     if (!emailConfigured) {
       openMailDraft(booking)
-      setSent({ ...booking, patientEmailed: false, viaMailApp: true })
+      setSent({ ...booking, viaMailApp: true })
       setForm(empty)
       return
     }
 
     setSending(true)
     try {
-      const { patientEmailed } = await sendAppointmentEmails(booking)
-      setSent({ ...booking, patientEmailed })
+      await sendAppointmentEmails(booking)
+      setSent({ ...booking })
       setForm(empty)
     } catch (err) {
       console.error('Appointment e-mail failed', err)
@@ -115,9 +115,7 @@ export default function Appointment() {
               <p>
                 {sent.viaMailApp
                   ? 'Your email app has opened with the details. Please press Send to submit your request.'
-                  : sent.patientEmailed
-                    ? `Thank you, ${sent.name}. A confirmation has been sent to ${sent.email}. Our team will call you to confirm your slot.`
-                    : `Thank you, ${sent.name}. Our team will call you on ${sent.phone} to confirm your slot.`}
+                  : `Thank you, ${sent.name}. Our team will call you on ${sent.phone} to confirm your slot.`}
               </p>
               <p className="summary">{`Date: ${sent.dateText} (${sent.time})\nService: ${sent.service}\nDoctor: ${sent.doctor}`}</p>
               <div className="success-actions">

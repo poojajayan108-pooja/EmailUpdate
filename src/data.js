@@ -12,7 +12,7 @@ export const hospital = {
   alternatePhone: '+91 79949 90812',
   emergency: '+91 79949 90811',        // Existing eye-emergency call card uses this number
   whatsapp: '910000000000',            // ⚠ REPLACE - WhatsApp number: country code + number, no + or spaces
-  email: 'info@eliteeyehospital.in',   // ⚠ REPLACE
+  email: 'info@eliteeye.in',
   addressLines: ['Elite Eye Hospital', 'Near Federal Bank', 'Ottappalam, Palakkad', 'Kerala - 679101'],
   // ⚠ REPLACE - what you would type into Google Maps to find the hospital,
   // e.g. "Elite Eye Hospital, MG Road, Thrissur". The more exact, the better.

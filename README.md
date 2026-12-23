@@ -43,37 +43,30 @@ and set `photo: '/dr-anjali.jpg'` for that doctor. Square or portrait photos wor
 
 The `.svg` pictures supplied are placeholders so the layout is visible. Landscape photos (about 1200 x 800) work best.
 
-## Appointment e-mails (EmailJS — free, no server)
+## Appointment e-mail notifications (EmailJS)
 
-Every booking sends an e-mail to the hospital, and a confirmation to the patient if they typed an e-mail address.
+Each appointment form submission sends one notification containing the appointment details to the hospital email address: `info@eliteeye.in`. No patient confirmation email is sent.
 
-1. Create a free account at https://www.emailjs.com.
-2. **Email Services** → *Add new service* (Gmail / Outlook etc.) → note the **Service ID**.
-3. **Email Templates** → create **two** templates and note each **Template ID**:
-   - **Hospital template** — set *To email* to `{{to_email}}`, subject `New appointment: {{patient_name}} - {{appointment_date}}`, body for example:
-     ```
-     New appointment request for {{hospital_name}}
-
-     {{summary}}
-     ```
-   - **Patient template** — set *To email* to `{{to_email}}`, subject `Your appointment request - {{hospital_name}}`, body for example:
-     ```
-     Dear {{to_name}},
-
-     Thank you for choosing {{hospital_name}}. We have received your request:
-
-     {{summary}}
-
-     Our team will call you to confirm your slot. For help call {{hospital_phone}}.
-     ```
+1. Create an EmailJS account at https://www.emailjs.com.
+2. **Email Services** → **Add New Service** → choose **SMTP Server** and connect your Hostinger mailbox. Save the **Service ID**.
+3. **Email Templates** → create one template for the hospital notification:
+   - **To Email:** `{{to_email}}` (the project passes `info@eliteeye.in`)
+   - **Subject:** `New Appointment Request – {{patient_name}}`
+   - Use the hospital notification HTML template. Available variables: `hospital_name`, `hospital_phone`, `patient_name`, `patient_phone`, `patient_email`, `appointment_date`, `appointment_time`, `service`, `doctor`, `message`, and `to_email`.
 4. **Account** → copy your **Public Key**.
-5. In the project folder, copy `.env.example` to `.env` and paste the four values. Restart `npm run dev`.
-6. Set the hospital's real e-mail in `src/data.js` (`email`) — the booking e-mail is delivered there.
+5. Create a `.env` file in the project root with these values:
 
-Other variables you can use in templates: `patient_name`, `patient_phone`, `patient_email`, `appointment_date`, `appointment_time`, `service`, `doctor`, `message`.
+   ```env
+   VITE_EMAILJS_SERVICE_ID=your_service_id
+   VITE_EMAILJS_PUBLIC_KEY=your_public_key
+   VITE_EMAILJS_TEMPLATE_HOSPITAL=your_hospital_template_id
+   ```
 
-When you deploy (Netlify/Vercel), add the same four `VITE_EMAILJS_...` values in the host's *Environment variables* settings, then rebuild.
-If the keys are missing, the form simply opens the visitor's own e-mail app with the details filled in.
+6. Restart the development server with `npm run dev`.
+
+The hospital recipient address is configured in `src/data.js` (`hospital.email`). It is currently set to `info@eliteeye.in`.
+
+When deploying, add the same three `VITE_EMAILJS_...` values to your hosting provider's environment variables and rebuild the project. If EmailJS is not configured, the appointment form opens the visitor's email app with the appointment details.
 
 ## Features
 
